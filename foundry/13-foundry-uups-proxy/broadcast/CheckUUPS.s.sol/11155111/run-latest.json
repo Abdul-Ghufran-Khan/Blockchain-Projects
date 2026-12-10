@@ -1,0 +1,49 @@
+{
+  "transactions": [
+    {
+      "hash": "0x37b60de038b87ea9aff64696532de71932887ea1be31a33a34e5e09c71673536",
+      "transactionType": "CALL",
+      "contractName": null,
+      "contractAddress": "0x425d26125aed98193a5125ff87e16da5e7bbfc2e",
+      "function": "increment()",
+      "functionAbi": "function increment()",
+      "arguments": [],
+      "transaction": {
+        "from": "0x48500ec6139afe5fb06c9a0050faab7165cd0beb",
+        "to": "0x425d26125aed98193a5125ff87e16da5e7bbfc2e",
+        "gas": "0xbd09",
+        "value": "0x0",
+        "input": "0xd09de08a",
+        "nonce": "0x5b",
+        "chainId": "0xaa36a7"
+      },
+      "additionalContracts": [],
+      "isFixedGasLimit": false
+    }
+  ],
+  "receipts": [
+    {
+      "type": "0x2",
+      "status": "0x1",
+      "cumulativeGasUsed": "0x2c690cc",
+      "logs": [],
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "transactionHash": "0x37b60de038b87ea9aff64696532de71932887ea1be31a33a34e5e09c71673536",
+      "transactionIndex": "0x6f",
+      "blockHash": "0xd59415cae2a606b59edb51b6794013d8ba5e7dd3ba4de4c32708a3805f41da39",
+      "blockNumber": "0xbb099b",
+      "gasUsed": "0x8142",
+      "effectiveGasPrice": "0xa",
+      "from": "0x48500ec6139afe5fb06c9a0050faab7165cd0beb",
+      "to": "0x425d26125aed98193a5125ff87e16da5e7bbfc2e",
+      "contractAddress": null
+    }
+  ],
+  "libraries": [],
+  "pending": [],
+  "returns": {},
+  "timestamp": 1796227730499,
+  "chain": 11155111,
+  "commit": null,
+  "recovery_generation": "0x75090167541edd0dc4dd0188b4ce7f963dd362eccba6ed841703cc2d417551af"
+}
