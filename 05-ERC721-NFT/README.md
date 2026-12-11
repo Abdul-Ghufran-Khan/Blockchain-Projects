@@ -25,9 +25,14 @@ forge test
 
 ## Deploy (Sepolia)
 
+First load the `.env` file, then deploy:
+
 ```bash
+source .env
 forge script script/DeployNFT.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
 ```
+
+`source .env` loads SEPOLIA_RPC_URL and PRIVATE_KEY into the terminal, otherwise they stay empty and the deploy fails.
 
 ## Result (theory)
 
