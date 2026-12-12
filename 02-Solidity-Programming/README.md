@@ -1,28 +1,70 @@
-This is part of the Cyfrin Solidity Blockchain Course.
+# Assignment 02 — Solidity Programming
 
-*[⭐️ Cyfrin Updraft | Remix Storage Factory](https://updraft.cyfrin.io/courses/solidity/storage-factory/factory-introduction)*
+A contract stores a value. The user updates it, and the contract emits an event when the value changes.
 
-*[🎥  (3:29:58) | Lesson 3 | Remix Storage Factory](https://www.youtube.com/watch?v=umepbfKp5rI&t=12598s)*
+*Roman Urdu: Contract ek number save karta hai. Jab number change hota hai, event nikalta hai taake pata chale value badal gayi hai.*
 
-## Getting Started
+## What these contracts do
 
-1. Go to [Remix](https://remix.ethereum.org/)
-2. Paste the code from `SimpleStorage.sol`, `StorageFactory.sol`, and `AddFiveStorage.sol` into a new file in Remix
-3. Hit `Compile`
-4. Hit `Deploy` for whatever contract you want.
+- `SimpleStorage` stores one favorite number with `store(number)` and reads it with `retrieve()`.
+- `store()` emits `ValueUpdated(newValue)` every time the value changes.
+- `addPerson(name, number)` saves a person in a list and in a mapping, and emits `PersonAdded`.
+- `AddFiveStorage` inherits from `SimpleStorage` and overrides `store()` so it saves the given number + 5.
+- `StorageFactory` creates new `SimpleStorage` contracts, stores a number in one of them with `sfStore()`, and reads it back with `sfGet()`.
 
-## Resources talked about in the Video:
-1. Bits and Bytes Video link by Linus Tech tips: https://www.youtube.com/watch?v=Dnd28lQHquU 
+*Roman Urdu: store se number save hota hai, retrieve se wahi number wapas milta hai. AddFive wala har number me 5 jama karke save karta hai. Factory naye SimpleStorage contracts banata hai.*
 
-For a more in depth blog on working with remix, [read here](https://docs.chain.link/docs/deploy-your-first-contract/)
+## Reading state vs sending a transaction
 
-# Thank you!
+- **Reading state** (`retrieve()`, `sfGet()`) is a `view` call. It does not change anything, needs no gas, and does not go into a block.
+- **Sending a transaction** (`store()`, `addPerson()`) changes state on-chain. It needs gas, is signed with a private key, and goes into a block.
 
-If you appreciated this, feel free to follow me or donate!
+*Roman Urdu: Sirf parhna free hai, koi change nahi hota. Value change karna transaction hai, usme gas lagti hai aur private key se sign hota hai.*
 
-ETH/zkSync/Arbitrum/Optimism/etc Address: `cyfrin1.eth`: 0x3846c3A30E62075Fa916216b35EF04B8F53931f6 (Confirm the ENS matches the address!)
+## Run
 
-[![Patrick Collins Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/PatrickAlphaC)
-[![Patrick Collins YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCn-3f8tw_E1jZvhuHatROwA)
-[![Patrick Collins Linkedin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/patrickalphac/)
-[![Patrick Collins Medium](https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@patrick.collins_58673/)
+```bash
+forge test
+```
+
+## Deploy (Sepolia)
+
+First load the `.env` file, then deploy:
+
+```bash
+source .env
+forge script script/DeploySimpleStorage.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
+```
+
+`source .env` loads SEPOLIA_RPC_URL and PRIVATE_KEY into the terminal, otherwise they stay empty and the deploy fails.
+
+## Result (theory)
+
+`forge test` result:
+
+```
+Ran 6 tests for test/SimpleStorage.t.sol:SimpleStorageTest
+[PASS] testAddFiveStorageAddsFive()
+[PASS] testAddPerson()
+[PASS] testSfGetOutOfBoundsReverts()
+[PASS] testStorageFactoryStoreAndGet()
+[PASS] testStoreAndRetrieve()
+[PASS] testStoreEmitsEvent()
+Suite result: ok. 6 passed; 0 failed; 0 skipped
+```
+
+What each test proves:
+
+- **Store and retrieve:** after `store(42)`, `retrieve()` returns 42.
+- **Store emits event:** `store(7)` emits `ValueUpdated(7)`.
+- **Add person:** after `addPerson("Abdul", 10)`, the mapping returns 10 for "Abdul".
+- **AddFive adds five:** after `store(10)` on AddFiveStorage, `retrieve()` returns 15.
+- **StorageFactory:** a new contract is created, `sfStore(0, 99)` saves 99, and `sfGet(0)` returns 99.
+- **Out of bounds reverts:** `sfGet(0)` before any contract is created reverts.
+
+## When does it revert?
+
+- **Wrong index:** `sfStore()` or `sfGet()` with an index that does not exist reverts, because there is no contract at that index.
+- There is no owner check in these contracts, so anyone can call `store()` and `addPerson()`.
+
+*Roman Urdu: Revert matlab transaction fail ho jati hai, koi value change nahi hoti.*
