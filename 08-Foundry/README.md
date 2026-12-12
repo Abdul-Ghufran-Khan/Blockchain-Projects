@@ -1,66 +1,81 @@
-## Foundry
+# Assignment 08 — Foundry Development, Testing, Deployment
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Use Foundry to build a contract, test a successful call and a revert call, deploy locally on Anvil, read state with Cast, and run the deployment script on a testnet.
 
-Foundry consists of:
+*Roman Urdu: Foundry se contract banao, test karo, apne PC par Anvil me deploy karo, Cast se value parho, phir Sepolia par deploy karo.*
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Contract
 
-## Documentation
+`SimpleStorage` stores a favorite number with `store(number)` and reads it with `retrieve()`. Storing 0 reverts with `InvalidNumber()`. `addPerson(name, number)` saves a person in a list and a mapping.
 
-https://book.getfoundry.sh/
+## 1. Build
 
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+forge build
 ```
 
-### Test
+## 2. Test — successful call and revert call
 
-```shell
-$ forge test
+```bash
+forge test
 ```
 
-### Format
+The tests check a successful `store(42)` / `retrieve()`, the `ValueUpdated` event, `addPerson()`, and a revert call: `store(0)` reverts with `InvalidNumber()`.
 
-```shell
-$ forge fmt
+## 3. Deploy locally on Anvil
+
+Start Anvil in one terminal:
+
+```bash
+anvil
 ```
 
-### Gas Snapshots
+In a second terminal, deploy with Anvil's first test account:
 
-```shell
-$ forge snapshot
+```bash
+forge script script/DeploySimpleStorage.s.sol --rpc-url http://127.0.0.1:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80 --broadcast
 ```
 
-### Anvil
+## 4. Read state with Cast
 
-```shell
-$ anvil
+Use the contract address printed by the deploy script:
+
+```bash
+cast call <CONTRACT_ADDRESS> "retrieve()(uint256)" --rpc-url http://127.0.0.1:8545
+cast send <CONTRACT_ADDRESS> "store(uint256)" 42 --rpc-url http://127.0.0.1:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+cast call <CONTRACT_ADDRESS> "retrieve()(uint256)" --rpc-url http://127.0.0.1:8545
 ```
 
-### Deploy
+The first read returns 0, after `store(42)` the read returns 42.
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+*Roman Urdu: Cast se value parhna free hai, store karna transaction hai.*
+
+## 5. Deploy on Sepolia testnet
+
+First load the `.env` file, then run the same deployment script on Sepolia:
+
+```bash
+source .env
+forge script script/DeploySimpleStorage.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
 ```
 
-### Cast
+`source .env` loads SEPOLIA_RPC_URL and PRIVATE_KEY into the terminal, otherwise they stay empty and the deploy fails.
 
-```shell
-$ cast <subcommand>
+## Result (theory)
+
+`forge test` result:
+
+```
+Ran 4 tests for test/SimpleStorage.t.sol:SimpleStorageTest
+[PASS] testAddPerson()
+[PASS] testStoreAndRetrieve()
+[PASS] testStoreEmitsEvent()
+[PASS] testStoreZeroReverts()
+Suite result: ok. 4 passed; 0 failed; 0 skipped
 ```
 
-### Help
+## When does it revert?
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+- **Storing zero:** `store(0)` reverts with `InvalidNumber()`, because the favorite number cannot be 0.
+
+*Roman Urdu: Revert matlab transaction fail ho jati hai, koi value change nahi hoti.*
