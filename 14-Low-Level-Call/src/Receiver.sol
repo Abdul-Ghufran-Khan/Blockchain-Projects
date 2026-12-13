@@ -13,5 +13,9 @@ contract Receiver {
         message = _message;
     }
 
+    function getNumber() public view returns (uint256) {
+        return number;
+    }
+
     receive() external payable {}
 }
