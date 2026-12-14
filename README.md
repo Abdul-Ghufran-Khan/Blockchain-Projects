@@ -22,11 +22,15 @@ Folders are numbered by the Blockchain & Smart Contract Development Assignment L
 | 12 | [12-EIP-712-Typed-Data](./12-EIP-712-Typed-Data) | Done | EIP-712 typed data: a payment message with recipient and amount, signed with a domain identifying the chain and verifying contract, verified on-chain. Includes a JavaScript signing demo. |
 | 13 | [13-EIP-3009](./13-EIP-3009) | Done | EIP-3009 transfer with authorization: the holder signs recipient, amount, validity window, and a unique nonce, a second wallet submits and pays gas, and the authorization works only once. |
 | 14 | [14-Low-Level-Call](./14-Low-Level-Call) | Done | Low-level `call()` from one contract to another, checking the success flag and returned data, and inspecting the other contract's storage. |
+| 15 | [15-Delegatecall](./15-Delegatecall) | Done | `delegatecall()`: one contract runs another contract's code in its own storage, so the caller's value changes, the logic contract's does not, and the original sender is kept. |
 | 16 | [16-UUPS-Proxy](./16-UUPS-Proxy) | Done | UUPS upgradeable proxy: set a value through the proxy, upgrade to V2 adding a function, and check the same proxy address keeps the old value. |
+| 17 | [17-Wrapped-Ethereum](./17-Wrapped-Ethereum) | Done | Wrapped Ethereum (WETH): depositing ETH mints WETH 1:1, and withdrawing burns WETH and returns the same ETH. |
+| 18 | [18-Collateral-Backed-Stablecoin](./18-Collateral-Backed-Stablecoin) | Done | Collateral-backed stablecoin: deposit WETH, value it with a Chainlink price feed, mint DSC, health factor falls when the price drops, and an unhealthy position can be liquidated. |
+| 19 | [19-Custom-Stablecoin](./19-Custom-Stablecoin) | Done | Custom stablecoin with a UUPS upgrade: V1 mints with no fee, then the engine upgrades to V2 charging a flat $1 mint fee to the treasury, with proxy address, collateral, and debt preserved. |
+| 20 | [20-Chainlink-CCIP-Bridge](./20-Chainlink-CCIP-Bridge) | Done | Chainlink CCIP token bridge: send test tokens between chains through the CCIP router, pay the fee in LINK, trace the message ID, and record the received token and amount. |
+| 21 | [21-Custom-Cross-Chain-Bridge](./21-Custom-Cross-Chain-Bridge) | Done | Custom cross-chain bridge without Chainlink: burn tokens on the source chain, an authorized backend relayer confirms, mint the same amount on the destination, and each transfer ID is processed only once. |
 
-## Not yet built
-
-15 Delegatecall, 17 Wrapped Ethereum, 18 Collateral-Backed Stablecoin, 19 Custom Stablecoin, 20 Chainlink CCIP Bridge, 21 Custom Cross-Chain Bridge.
+All 21 assignments are complete.
 
 ## Notes
 
