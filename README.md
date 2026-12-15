@@ -1,11 +1,4 @@
-![Blockchain Projects](./banner.gif)
-
 # Blockchain Projects
-
-![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?style=for-the-badge&logo=solidity)
-![Foundry](https://img.shields.io/badge/Foundry-Forge%20%7C%20Anvil%20%7C%20Cast-000000?style=for-the-badge)
-![Projects](https://img.shields.io/badge/Projects-22%20Complete-00C853?style=for-the-badge)
-![Sepolia](https://img.shields.io/badge/Network-Sepolia-627EEA?style=for-the-badge&logo=ethereum)
 
 Solidity and Foundry projects by **Abdul Ghufran**, built while learning smart contract development, token standards, Chainlink services, signatures, proxies, and low-level EVM calls. Projects are tested with Foundry, Anvil, and the Sepolia testnet.
 
