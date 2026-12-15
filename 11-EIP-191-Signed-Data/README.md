@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 11 — EIP-191 Signed Data
 
 A plain-text message is signed in a wallet, and the contract verifies it by recovering the signer address. If even one word of the message changes, the recovered signer no longer matches the expected signer.

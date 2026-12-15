@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 10 — Multisignature Wallet
 
 A wallet with three owners. Two distinct owners must approve a payment before it can be sent. One approval is not enough, and a completed payment executes only once.

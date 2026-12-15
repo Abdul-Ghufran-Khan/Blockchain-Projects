@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 14 — Low-Level Call
 
 Contract A calls a function on Contract B using a low-level `call()`. The success flag is checked, the returned data is read, and Contract B's storage is inspected where the update happened.

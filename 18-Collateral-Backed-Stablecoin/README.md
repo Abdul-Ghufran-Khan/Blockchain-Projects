@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 18 — Collateral-Backed Stablecoin
 
 A dollar-targeting stablecoin backed by collateral, following the Patrick Collins project pattern. Users deposit WETH collateral, its dollar value comes from a Chainlink price feed, and they mint DSC against it. If the price drops and the health factor falls below 1, the position can be liquidated.

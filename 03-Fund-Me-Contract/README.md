@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 03 — Fund Me Contract
 
 Accepts ETH contributions, records each address that contributed, and only the owner can withdraw.

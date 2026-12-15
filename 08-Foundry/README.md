@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 08 — Foundry Development, Testing, Deployment
 
 Use Foundry to build a contract, test a successful call and a revert call, deploy locally on Anvil, read state with Cast, and run the deployment script on a testnet.

@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 21 — Custom Cross-Chain Bridge
 
 A cross-chain bridge without Chainlink. Tokens are burned on the source chain, an authorized backend relayer confirms the burn, and the same amount is minted on the destination chain. Every transfer ID is processed only once.

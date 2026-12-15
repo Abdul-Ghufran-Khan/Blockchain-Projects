@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 17 — Wrapped Ethereum (WETH)
 
 ETH is wrapped into an ERC-20 token at 1 to 1. Depositing ETH mints the same amount of WETH, and withdrawing burns WETH and returns the same amount of ETH.

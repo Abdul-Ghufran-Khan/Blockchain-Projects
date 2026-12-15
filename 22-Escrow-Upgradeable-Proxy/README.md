@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 22 — Escrow Smart Contract Using Upgradeable Proxy
 
 **Name:** Abdul Ghufran

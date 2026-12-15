@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 01 — Understanding Blockchain Fundamentals
 
 ## 1. Introduction to Blockchain

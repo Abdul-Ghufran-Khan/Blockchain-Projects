@@ -1,5 +1,3 @@
-![Animated scene](./scene.gif)
-
 # Assignment 20 — Chainlink CCIP Token Bridge
 
 Send test tokens from one chain to another through Chainlink CCIP, trace the source transaction through its CCIP message ID, and check the recipient balance on the destination chain.
