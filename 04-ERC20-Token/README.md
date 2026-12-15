@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 04 — ERC-20 Token
 
 Create a fungible token. Transfer tokens between two wallets, then use approve and transferFrom to let another address spend a limited amount.

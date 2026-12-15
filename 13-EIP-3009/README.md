@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 13 — EIP-3009 Transfer With Authorization
 
 The holder signs a transfer (recipient, amount, validity window, and a unique nonce). A second wallet submits it and pays the gas, so the holder pays no gas. The authorization works only once.

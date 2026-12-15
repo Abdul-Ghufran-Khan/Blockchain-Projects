@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 19 — Custom Stablecoin with Mint Fee and UUPS Upgrade
 
 A collateral-backed stablecoin whose engine starts as V1 with fee-free minting. A borrower opens a position, then the engine is upgraded through a UUPS proxy to V2, which charges a flat $1 fee on every successful mint, paid to the treasury. The proxy address, collateral, and debt stay the same across the upgrade.

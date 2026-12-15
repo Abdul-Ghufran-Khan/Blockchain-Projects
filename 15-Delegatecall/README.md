@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 15 — Delegatecall
 
 One contract borrows another contract's code and runs it on its own storage. The code comes from `Logic`, but the values change in `DelegatecallCaller`, and `msg.sender` stays the original user.

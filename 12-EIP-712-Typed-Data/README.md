@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 12 — EIP-712 Typed Structured Data
 
 A payment message with a recipient and an amount is signed with a domain that identifies the chain and the verifying contract. The contract verifies the signature on-chain by recovering the signer.

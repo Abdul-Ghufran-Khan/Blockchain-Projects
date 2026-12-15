@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 09 — Decentralized Lottery
 
 Entry fees are paid in test USDC. Chainlink Automation starts the draw when the entry period ends, and Chainlink VRF selects the winner. The winner receives the full USDC pot, then the next round opens.

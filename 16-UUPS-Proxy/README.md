@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 16 — UUPS Upgradeable Proxy
 
 A counter is deployed behind a UUPS proxy. The value is set through the proxy, then the contract is upgraded to V2 which adds a new function. The proxy address stays the same and the old value is preserved.

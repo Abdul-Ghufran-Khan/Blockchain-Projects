@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 07 — Factory Contract
 
 One factory call deploys a new ERC-20 token, a new NFT collection, and a new marketplace in a single transaction. The factory records all three addresses so the creator can find the project later.

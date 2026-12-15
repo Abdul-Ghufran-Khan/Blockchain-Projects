@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 02 — Solidity Programming
 
 A contract stores a value. The user updates it, and the contract emits an event when the value changes.

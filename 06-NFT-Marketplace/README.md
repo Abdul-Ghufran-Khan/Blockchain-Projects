@@ -1,3 +1,5 @@
+![Animated scene](./scene.gif)
+
 # Assignment 06 — NFT Marketplace
 
 Buy 1 NFT by paying 5 ERC-20 tokens. The buyer first approves 5 AG, then `buyNFT` takes the 5 AG and mints 1 new NFT to the buyer.
