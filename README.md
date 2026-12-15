@@ -2,7 +2,7 @@
 
 Solidity and Foundry projects by **Abdul Ghufran**, built while learning smart contract development, token standards, Chainlink services, signatures, proxies, and low-level EVM calls. Projects are tested with Foundry, Anvil, and the Sepolia testnet.
 
-Folders are numbered by the Blockchain & Smart Contract Development Assignment List (1–21). Every assignment is a separate Foundry project, except 01, which is README only.
+Folders are numbered by the Blockchain & Smart Contract Development Assignment List (1–22). Every assignment is a separate Foundry project, except 01, which is README only.
 
 ## Projects
 
@@ -29,8 +29,9 @@ Folders are numbered by the Blockchain & Smart Contract Development Assignment L
 | 19 | [19-Custom-Stablecoin](./19-Custom-Stablecoin) | Done | Custom stablecoin with a UUPS upgrade: V1 mints with no fee, then the engine upgrades to V2 charging a flat $1 mint fee to the treasury, with proxy address, collateral, and debt preserved. |
 | 20 | [20-Chainlink-CCIP-Bridge](./20-Chainlink-CCIP-Bridge) | Done | Chainlink CCIP token bridge: send test tokens between chains through the CCIP router, pay the fee in LINK, trace the message ID, and record the received token and amount. |
 | 21 | [21-Custom-Cross-Chain-Bridge](./21-Custom-Cross-Chain-Bridge) | Done | Custom cross-chain bridge without Chainlink: burn tokens on the source chain, an authorized backend relayer confirms, mint the same amount on the destination, and each transfer ID is processed only once. |
+| 22 | [22-Escrow-Upgradeable-Proxy](./22-Escrow-Upgradeable-Proxy) | Done | Escrow with UUPS upgradeable proxy: buyer funds stay locked until release to the seller, refund to the buyer, or arbitrator dispute resolution, then the contract upgrades from V1 to V2 keeping the same proxy. |
 
-All 21 assignments are complete.
+All 22 assignments are complete.
 
 ## Notes
 
